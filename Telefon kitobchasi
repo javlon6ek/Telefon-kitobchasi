@@ -1,0 +1,33 @@
+import random
+
+
+def foydalanuvchi_sonlarini_ol():
+    tanlangan = set()
+    print("1 dan 49 gacha 6 ta takrorlanmaydigan son kiriting:")
+    while len(tanlangan) < 6:
+        try:
+            son = int(input(f"{len(tanlangan) + 1}-son: "))
+            if son < 1 or son > 49:
+                print("Son 1 va 49 oralig'ida bo'lishi kerak.")
+            elif son in tanlangan:
+                print("Bu son allaqachon kiritilgan, boshqa son kiriting.")
+            else:
+                tanlangan.add(son)
+        except ValueError:
+            print("Faqat butun son kiriting.")
+    return sorted(tanlangan)
+
+
+def lotereya_oyini():
+    foydalanuvchi_sonlari = foydalanuvchi_sonlarini_ol()
+    yutuq_sonlari = sorted(random.sample(range(1, 50), 6))
+    mos_kelganlar = sorted(set(foydalanuvchi_sonlari) & set(yutuq_sonlari))
+
+    print("\nSiz tanlagan sonlar:", foydalanuvchi_sonlari)
+    print("Yutuq sonlari:      ", yutuq_sonlari)
+    print("Mos kelganlar soni: ", len(mos_kelganlar))
+    print("Mos kelgan sonlar:  ", mos_kelganlar if mos_kelganlar else "Yo'q")
+
+
+if __name__ == "__main__":
+    lotereya_oyini()
